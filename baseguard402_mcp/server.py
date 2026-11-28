@@ -28,7 +28,7 @@ from typing import Any
 
 DEFAULT_BASE_URL = os.getenv("BASEGUARD402_BASE_URL", "https://x402.baseguard402.xyz").rstrip("/")
 PROTOCOL_VERSION = "2024-11-05"
-SERVER_INFO = {"name": "baseguard402-mcp", "version": "1.0.0"}
+SERVER_INFO = {"name": "baseguard402-mcp", "version": "1.2.0"}
 
 PAYMENT_PROP = {
     "payment_signature": {
@@ -125,6 +125,88 @@ TOOLS: list[dict[str, Any]] = [
             "properties": {
                 "query": {"type": "string", "description": "Research question or topic to investigate."},
                 "max_sources": {"type": "integer", "default": 5, "minimum": 1, "maximum": 10},
+                **PAYMENT_PROP,
+            },
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "baseguard402_smart_money",
+        "description": "$0.03 USDC on Base (x402 v2). Verified Base 3-wallet smart-money consensus signals.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "signal_type": {"type": "string", "default": "ALL"},
+                "limit": {"type": "integer", "default": 15, "minimum": 1, "maximum": 50},
+                **PAYMENT_PROP,
+            },
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "baseguard402_prediction_edge",
+        "description": "$0.03 USDC on Base (x402 v2). Verified Limitless Base prediction-market probability edges.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "limit": {"type": "integer", "default": 15, "minimum": 1, "maximum": 50},
+                **PAYMENT_PROP,
+            },
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "baseguard402_qa_audit",
+        "description": "$0.05 USDC on Base (x402 v2). SSRF-safe automated website & JSON-API QA audit (HTTP, TLS, security headers, SEO/a11y, broken links).",
+        "inputSchema": {
+            "type": "object",
+            "required": ["url"],
+            "properties": {
+                "url": {"type": "string", "description": "Public http:// or https:// website or API URL to audit."},
+                "check_links": {"type": "boolean", "default": False},
+                **PAYMENT_PROP,
+            },
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "baseguard402_ad_copy",
+        "description": "$0.08 USDC on Base (x402 v2). Compliant launch & advertising copy package (A/B ad variants, X/Farcaster thread, Discord & newsletter pitch).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "brand": {"type": "string"},
+                "offer": {"type": "string"},
+                "url": {"type": "string"},
+                "target_audience": {"type": "string"},
+                "lang": {"type": "string", "enum": ["de", "en"], "default": "en"},
+                **PAYMENT_PROP,
+            },
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "baseguard402_x402_verify",
+        "description": "$0.01 USDC on Base (x402 v2). Verify any public x402 endpoint before paying (HTTP 402 headers, Base USDC payTo, /.well-known/x402 & OpenAPI).",
+        "inputSchema": {
+            "type": "object",
+            "required": ["url"],
+            "properties": {
+                "url": {"type": "string", "description": "Public http:// or https:// x402 endpoint URL to verify."},
+                "method": {"type": "string", "enum": ["GET", "POST"], "default": "GET"},
+                **PAYMENT_PROP,
+            },
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "baseguard402_wallet_score",
+        "description": "$0.02 USDC on Base (x402 v2). On-chain Base wallet reputation & anti-Sybil score (0-100, ETH/WETH/USDC balances, nonce activity, EOA vs. contract).",
+        "inputSchema": {
+            "type": "object",
+            "required": ["wallet_address"],
+            "properties": {
+                "wallet_address": {"type": "string", "description": "42-char Base/EVM 0x wallet address."},
                 **PAYMENT_PROP,
             },
             "additionalProperties": False,
@@ -229,6 +311,44 @@ def invoke_tool(name: str, arguments: dict[str, Any] | None = None, *, base_url:
             payment_signature=pay_sig,
             x_payment=x_pay,
             timeout=100.0,
+        )
+    elif name == "baseguard402_smart_money":
+        qs = urllib.parse.urlencode(
+            {"signal_type": str(args.get("signal_type", "ALL")), "limit": int(args.get("limit", 15))}
+        )
+        code, hdrs, data = _http_call(
+            f"{base}/api/v1/smart-money?{qs}", method="GET", payment_signature=pay_sig, x_payment=x_pay
+        )
+    elif name == "baseguard402_prediction_edge":
+        qs = urllib.parse.urlencode({"limit": int(args.get("limit", 15))})
+        code, hdrs, data = _http_call(
+            f"{base}/api/v1/prediction-edge?{qs}", method="GET", payment_signature=pay_sig, x_payment=x_pay
+        )
+    elif name == "baseguard402_qa_audit":
+        payload = {"url": str(args.get("url") or "").strip(), "check_links": bool(args.get("check_links", False))}
+        code, hdrs, data = _http_call(
+            f"{base}/api/v1/qa-audit", method="POST", body=payload, payment_signature=pay_sig, x_payment=x_pay
+        )
+    elif name == "baseguard402_ad_copy":
+        payload = {
+            "brand": str(args.get("brand") or ""),
+            "offer": str(args.get("offer") or ""),
+            "url": str(args.get("url") or ""),
+            "target_audience": str(args.get("target_audience") or ""),
+            "lang": str(args.get("lang") or "en"),
+        }
+        code, hdrs, data = _http_call(
+            f"{base}/api/v1/ad-copy", method="POST", body=payload, payment_signature=pay_sig, x_payment=x_pay
+        )
+    elif name == "baseguard402_x402_verify":
+        payload = {"url": str(args.get("url") or "").strip(), "method": str(args.get("method") or "GET").upper()}
+        code, hdrs, data = _http_call(
+            f"{base}/api/v1/x402-verify", method="POST", body=payload, payment_signature=pay_sig, x_payment=x_pay
+        )
+    elif name == "baseguard402_wallet_score":
+        payload = {"wallet_address": str(args.get("wallet_address") or "").strip()}
+        code, hdrs, data = _http_call(
+            f"{base}/api/v1/wallet-score", method="POST", body=payload, payment_signature=pay_sig, x_payment=x_pay
         )
     else:
         return {"error": f"Unknown tool: {name}"}

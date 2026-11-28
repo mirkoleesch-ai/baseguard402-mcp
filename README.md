@@ -7,7 +7,7 @@
 
 **BaseGuard402** (`https://x402.baseguard402.xyz`) is a live, pay-per-call **x402 v2** microservice suite on **Base Mainnet (`eip155:8453`)** settled in **USDC** via the official Coinbase CDP Facilitator — **no API keys, no signup, no subscriptions**.
 
-This repository provides a **zero-dependency Model Context Protocol (MCP) server** and client reference so Claude Desktop, Cursor, Antigravity, and autonomous AI agents can discover and call all 5 BaseGuard402 endpoints out of the box.
+This repository provides a **zero-dependency Model Context Protocol (MCP) server** and client reference so Claude Desktop, Cursor, Antigravity, and autonomous AI agents can discover and call all 11 live BaseGuard402 endpoints out of the box.
 
 ---
 
@@ -23,10 +23,16 @@ This repository provides a **zero-dependency Model Context Protocol (MCP) server
 | Endpoint | Method | Price (Base USDC) | MCP Tool | What It Does |
 | :--- | :---: | :---: | :--- | :--- |
 | `/api/v1/url-clean` | `POST` | **`$0.01`** | `baseguard402_url_clean` | Strips HTML, ads, scripts & cookie banners into clean Markdown with token-savings metrics. |
+| `/api/v1/x402-verify` | `POST` | **`$0.01`** | `baseguard402_x402_verify` | Verifies any public x402 endpoint before paying (HTTP 402 headers, Base USDC payTo, OpenAPI & discovery). |
 | `/api/v1/token-audit` | `POST` | **`$0.02`** | `baseguard402_token_audit` | Inspects live Base ERC-20 bytecode + Uniswap V3 liquidity for honeypots, mint traps & blacklist selectors (`0-100` risk score). |
-| `/api/v1/nft-alpha` | `GET` | **`$0.03`** | `baseguard402_nft_alpha` | Live Base NFT arbitrage spreads (OpenSea, Blur, Magic Eden) & undervalued rare-trait listings. |
+| `/api/v1/wallet-score` | `POST` | **`$0.02`** | `baseguard402_wallet_score` | Base Mainnet on-chain wallet reputation & anti-Sybil score (`0-100`, ETH/WETH/USDC balances, nonce, EOA vs. contract). |
 | `/api/v1/nft-valuation` | `POST` | **`$0.02`** | `baseguard402_nft_valuation` | Deterministic Base NFT fair-minimum valuation & real WETH bid-liquidity depth oracle. |
+| `/api/v1/nft-alpha` | `GET` | **`$0.03`** | `baseguard402_nft_alpha` | Live Base NFT arbitrage spreads (OpenSea, Blur, Magic Eden) & undervalued rare-trait listings. |
+| `/api/v1/smart-money` | `GET` | **`$0.03`** | `baseguard402_smart_money` | Verified Base 3-wallet smart-money consensus signals. |
+| `/api/v1/prediction-edge` | `GET` | **`$0.03`** | `baseguard402_prediction_edge` | Verified Limitless Base prediction-market probability edges. |
 | `/api/v1/deep-research` | `POST` | **`$0.05`** | `baseguard402_deep_research` | Real-time fact-checked technical/DeFi research synthesis with primary source citations. |
+| `/api/v1/qa-audit` | `POST` | **`$0.05`** | `baseguard402_qa_audit` | SSRF-safe automated website & JSON-API QA audit (HTTP, TLS, security headers, SEO/a11y, broken links). |
+| `/api/v1/ad-copy` | `POST` | **`$0.08`** | `baseguard402_ad_copy` | Compliant launch & advertising copy package (3 A/B ad variants, X/Farcaster thread, Discord & newsletter pitch). |
 | `/.well-known/x402.json` | `GET` | **FREE** | `baseguard402_discover` | Machine-readable x402 v2 catalog, pricing, and JSON schemas. |
 
 > **Payment Details:** Network `eip155:8453` (Base Mainnet) · Asset `USDC` (`0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`) · Scheme `exact` (EIP-3009) · Facilitator `https://api.cdp.coinbase.com/platform/v2/x402` · 60-minute cache & strict replay protection · Failed requests are never settled.

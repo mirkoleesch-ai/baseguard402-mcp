@@ -29,6 +29,12 @@ class BaseGuard402McpTests(unittest.TestCase):
                 "baseguard402_nft_alpha",
                 "baseguard402_nft_valuation",
                 "baseguard402_deep_research",
+                "baseguard402_smart_money",
+                "baseguard402_prediction_edge",
+                "baseguard402_qa_audit",
+                "baseguard402_ad_copy",
+                "baseguard402_x402_verify",
+                "baseguard402_wallet_score",
             ],
         )
 
