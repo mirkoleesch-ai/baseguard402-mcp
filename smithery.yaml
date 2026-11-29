@@ -1,0 +1,18 @@
+# Smithery configuration file: https://smithery.ai/docs/config#smitheryyaml
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      baseUrl:
+        type: string
+        default: "https://x402.baseguard402.xyz"
+        description: "BaseGuard402 x402 v2 origin URL (Base Mainnet USDC)."
+  commandFunction: |-
+    (config) => ({
+      command: "python3",
+      args: ["-m", "baseguard402_mcp.server"],
+      env: {
+        BASEGUARD402_BASE_URL: config.baseUrl || "https://x402.baseguard402.xyz"
+      }
+    })
