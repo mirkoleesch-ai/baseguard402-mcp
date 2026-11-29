@@ -212,6 +212,20 @@ TOOLS: list[dict[str, Any]] = [
             "additionalProperties": False,
         },
     },
+    {
+        "name": "baseguard402_kyb_check",
+        "description": "$0.02 USDC on Base (x402 v2). Live EU-VAT (VIES) verification + deterministic FATF/OFAC/EU sanctioned-jurisdiction screening & legal-form/name check.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "vat_id": {"type": "string", "description": "EU VAT ID with 2-letter prefix, e.g. IE6388047V or DE123456789."},
+                "company_name": {"type": "string", "description": "Optional company name for legal-form & VIES name match."},
+                "country_code": {"type": "string", "description": "Optional 2-letter ISO country code."},
+                **PAYMENT_PROP,
+            },
+            "additionalProperties": False,
+        },
+    },
 ]
 
 
@@ -349,6 +363,15 @@ def invoke_tool(name: str, arguments: dict[str, Any] | None = None, *, base_url:
         payload = {"wallet_address": str(args.get("wallet_address") or "").strip()}
         code, hdrs, data = _http_call(
             f"{base}/api/v1/wallet-score", method="POST", body=payload, payment_signature=pay_sig, x_payment=x_pay
+        )
+    elif name == "baseguard402_kyb_check":
+        payload = {
+            "vat_id": str(args.get("vat_id") or "").strip(),
+            "company_name": str(args.get("company_name") or "").strip(),
+            "country_code": str(args.get("country_code") or "").strip(),
+        }
+        code, hdrs, data = _http_call(
+            f"{base}/api/v1/kyb-check", method="POST", body=payload, payment_signature=pay_sig, x_payment=x_pay
         )
     else:
         return {"error": f"Unknown tool: {name}"}

@@ -35,6 +35,7 @@ class BaseGuard402McpTests(unittest.TestCase):
                 "baseguard402_ad_copy",
                 "baseguard402_x402_verify",
                 "baseguard402_wallet_score",
+                "baseguard402_kyb_check",
             ],
         )
 
