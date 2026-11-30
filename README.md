@@ -1,19 +1,28 @@
 # BaseGuard402 — x402 v2 Base Mainnet API Suite & MCP Server
 
 [![x402 v2](https://img.shields.io/badge/x402-v2%20Base%20USDC-0052FF)](https://x402.baseguard402.xyz/.well-known/x402.json)
-[![MCP Ready](https://img.shields.io/badge/MCP-stdio%20Server-10B981)](https://github.com/mirkoleesch-ai/baseguard402-mcp)
+[![Remote MCP](https://img.shields.io/badge/MCP-Remote%20HTTP%20%2B%20stdio-10B981)](https://x402.baseguard402.xyz/mcp)
 [![Zero Dependencies](https://img.shields.io/badge/Python-Zero%20Deps-3776AB)](https://github.com/mirkoleesch-ai/baseguard402-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 **BaseGuard402** (`https://x402.baseguard402.xyz`) is a live, pay-per-call **x402 v2** microservice suite on **Base Mainnet (`eip155:8453`)** settled in **USDC** via the official Coinbase CDP Facilitator — **no API keys, no signup, no subscriptions**.
 
-This repository provides a **zero-dependency Model Context Protocol (MCP) server** and client reference so Claude Desktop, Cursor, Antigravity, and autonomous AI agents can discover and call all 12 live BaseGuard402 endpoints out of the box.
+### ⚡ Zero-Install Remote MCP Server (Streamable HTTP)
+
+Connect any MCP client (Claude, Cursor, Antigravity, x402 agent wallets) directly to all **13 live BaseGuard402 tools** with **zero local install**:
+
+```text
+https://x402.baseguard402.xyz/mcp
+```
+
+Prefer local **stdio MCP**? This repository also provides a **zero-dependency Python MCP server** (`Python >= 3.10` standard library only).
 
 ---
 
 ## Live Discovery & Endpoints
 
 - **Base URL:** `https://x402.baseguard402.xyz`
+- **Remote Streamable HTTP MCP:** `https://x402.baseguard402.xyz/mcp` (Protocol `2025-06-18`, x402 v2 `PAYMENT-SIGNATURE`)
 - **x402 Discovery Manifest:** [`/.well-known/x402`](https://x402.baseguard402.xyz/.well-known/x402) · [`/.well-known/x402.json`](https://x402.baseguard402.xyz/.well-known/x402.json)
 - **LLM Guide (`llms.txt`):** [`/llms.txt`](https://x402.baseguard402.xyz/llms.txt)
 - **OpenAPI Spec:** [`/openapi.json`](https://x402.baseguard402.xyz/openapi.json)
@@ -22,6 +31,7 @@ This repository provides a **zero-dependency Model Context Protocol (MCP) server
 
 | Endpoint | Method | Price (Base USDC) | MCP Tool | What It Does |
 | :--- | :---: | :---: | :--- | :--- |
+| `/api/v1/domain-intel` | `POST` | **`$0.01`** | `baseguard402_domain_intel` | SSRF-safe domain trust score (`0-100`), live TLS cert expiry, DNS/MX, SPF & DMARC email auth, and RDAP age/registrar phishing check. |
 | `/api/v1/url-clean` | `POST` | **`$0.01`** | `baseguard402_url_clean` | Strips HTML, ads, scripts & cookie banners into clean Markdown with token-savings metrics. |
 | `/api/v1/x402-verify` | `POST` | **`$0.01`** | `baseguard402_x402_verify` | Verifies any public x402 endpoint before paying (HTTP 402 headers, Base USDC payTo, OpenAPI & discovery). |
 | `/api/v1/token-audit` | `POST` | **`$0.02`** | `baseguard402_token_audit` | Inspects live Base ERC-20 bytecode + Uniswap V3 liquidity for honeypots, mint traps & blacklist selectors (`0-100` risk score). |
