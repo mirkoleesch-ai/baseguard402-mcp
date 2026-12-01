@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "baseguard402-mcp"
-version = "1.4.0"
-description = "Zero-dependency MCP Server (stdio + Remote Streamable HTTP) & x402 v2 client for BaseGuard402 — 13 Base Mainnet USDC pay-per-call AI agent APIs (Domain/TLS/RDAP Intel, EU-VAT/KYB, x402 Verifier, Wallet Score, ERC-20 Token Audit, Web-to-Markdown, QA Audit, Base NFT Alpha & Valuation, Smart Money, Prediction Edge, Deep Research, Ad Copy)."
+version = "1.5.0"
+description = "Zero-dependency MCP Server (stdio + Remote Streamable HTTP) & x402 v2 client for BaseGuard402 — 14 Base Mainnet USDC pay-per-call AI agent APIs (PDF-to-Markdown, Domain/TLS/RDAP Intel, EU-VAT/KYB, x402 Verifier, Wallet Score, ERC-20 Token Audit, Web-to-Markdown, QA Audit, Base NFT Alpha & Valuation, Smart Money, Prediction Edge, Deep Research, Ad Copy)."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"

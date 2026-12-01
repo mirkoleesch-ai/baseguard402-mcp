@@ -9,10 +9,30 @@
 
 ### ⚡ Zero-Install Remote MCP Server (Streamable HTTP)
 
-Connect any MCP client (Claude, Cursor, Antigravity, x402 agent wallets) directly to all **13 live BaseGuard402 tools** with **zero local install**:
+Connect any MCP client (Claude, Cursor, Antigravity, x402 agent wallets) directly to all **14 live BaseGuard402 tools** with **zero local install**:
 
-```text
-https://x402.baseguard402.xyz/mcp
+```json
+{
+  "mcpServers": {
+    "baseguard402": {
+      "url": "https://x402.baseguard402.xyz/mcp"
+    }
+  }
+}
+```
+
+### 💳 6-Line Auto-Pay TypeScript Client (`@x402/fetch`)
+
+```ts
+import { wrapFetchWithPayment } from "@x402/fetch";
+import { privateKeyToAccount } from "viem/accounts";
+
+const fetchPaid = wrapFetchWithPayment(fetch, privateKeyToAccount(process.env.PRIVATE_KEY as `0x${string}`));
+const res = await fetchPaid("https://x402.baseguard402.xyz/api/v1/pdf-clean", {
+  method: "POST", headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ url: "https://arxiv.org/pdf/1706.03762.pdf", max_pages: 5 }),
+});
+console.log(await res.json());
 ```
 
 Prefer local **stdio MCP**? This repository also provides a **zero-dependency Python MCP server** (`Python >= 3.10` standard library only).
@@ -34,6 +54,7 @@ Prefer local **stdio MCP**? This repository also provides a **zero-dependency Py
 | `/api/v1/domain-intel` | `POST` | **`$0.01`** | `baseguard402_domain_intel` | SSRF-safe domain trust score (`0-100`), live TLS cert expiry, DNS/MX, SPF & DMARC email auth, and RDAP age/registrar phishing check. |
 | `/api/v1/url-clean` | `POST` | **`$0.01`** | `baseguard402_url_clean` | Strips HTML, ads, scripts & cookie banners into clean Markdown with token-savings metrics. |
 | `/api/v1/x402-verify` | `POST` | **`$0.01`** | `baseguard402_x402_verify` | Verifies any public x402 endpoint before paying (HTTP 402 headers, Base USDC payTo, OpenAPI & discovery). |
+| `/api/v1/pdf-clean` | `POST` | **`$0.02`** | `baseguard402_pdf_clean` | SSRF-safe public PDF-to-Markdown & metadata extractor (whitepapers, invoices, docs, up to 4 MB). |
 | `/api/v1/token-audit` | `POST` | **`$0.02`** | `baseguard402_token_audit` | Inspects live Base ERC-20 bytecode + Uniswap V3 liquidity for honeypots, mint traps & blacklist selectors (`0-100` risk score). |
 | `/api/v1/wallet-score` | `POST` | **`$0.02`** | `baseguard402_wallet_score` | Base Mainnet on-chain wallet reputation & anti-Sybil score (`0-100`, ETH/WETH/USDC balances, nonce, EOA vs. contract). |
 | `/api/v1/kyb-check` | `POST` | **`$0.02`** | `baseguard402_kyb_check` | Live EU-VAT (VIES) verification + deterministic FATF/OFAC/EU jurisdiction screening & company legal-form check. |

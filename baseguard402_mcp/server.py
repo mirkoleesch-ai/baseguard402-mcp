@@ -28,7 +28,7 @@ from typing import Any
 
 DEFAULT_BASE_URL = os.getenv("BASEGUARD402_BASE_URL", "https://x402.baseguard402.xyz").rstrip("/")
 PROTOCOL_VERSION = "2024-11-05"
-SERVER_INFO = {"name": "baseguard402-mcp", "version": "1.4.0"}
+SERVER_INFO = {"name": "baseguard402-mcp", "version": "1.5.0"}
 
 PAYMENT_PROP = {
     "payment_signature": {
@@ -239,6 +239,21 @@ TOOLS: list[dict[str, Any]] = [
             "additionalProperties": False,
         },
     },
+    {
+        "name": "baseguard402_pdf_clean",
+        "description": "$0.02 USDC on Base (x402 v2). SSRF-safe public PDF-to-Markdown & metadata extractor (whitepapers, invoices, docs, up to 4 MB).",
+        "inputSchema": {
+            "type": "object",
+            "required": ["url"],
+            "properties": {
+                "url": {"type": "string", "description": "Public http:// or https:// PDF URL to extract into clean Markdown."},
+                "max_chars": {"type": "integer", "default": 20000, "minimum": 500, "maximum": 50000},
+                "max_pages": {"type": "integer", "default": 25, "minimum": 1, "maximum": 100},
+                **PAYMENT_PROP,
+            },
+            "additionalProperties": False,
+        },
+    },
 ]
 
 
@@ -390,6 +405,15 @@ def invoke_tool(name: str, arguments: dict[str, Any] | None = None, *, base_url:
         payload = {"domain": str(args.get("domain") or "").strip()}
         code, hdrs, data = _http_call(
             f"{base}/api/v1/domain-intel", method="POST", body=payload, payment_signature=pay_sig, x_payment=x_pay
+        )
+    elif name == "baseguard402_pdf_clean":
+        payload = {"url": str(args.get("url") or "").strip()}
+        if args.get("max_chars") is not None:
+            payload["max_chars"] = int(args["max_chars"])
+        if args.get("max_pages") is not None:
+            payload["max_pages"] = int(args["max_pages"])
+        code, hdrs, data = _http_call(
+            f"{base}/api/v1/pdf-clean", method="POST", body=payload, payment_signature=pay_sig, x_payment=x_pay
         )
     else:
         return {"error": f"Unknown tool: {name}"}
