@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.mirkoleesch-ai/baseguard402-mcp",
+  "title": "BaseGuard402 MCP Server (14 Base x402 v2 USDC APIs)",
+  "description": "14 Base x402 v2 USDC APIs: PDF/Web-to-Markdown, domain intel, EU-VAT/KYB, ERC-20 & NFT alpha.",
+  "repository": {
+    "url": "https://github.com/mirkoleesch-ai/baseguard402-mcp",
+    "source": "github"
+  },
+  "version": "1.5.0",
+  "websiteUrl": "https://x402.baseguard402.xyz",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://x402.baseguard402.xyz/mcp"
+    }
+  ]
+}
