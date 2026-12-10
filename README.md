@@ -9,7 +9,7 @@
 
 ### ⚡ Zero-Install Remote MCP Server (Streamable HTTP)
 
-Connect any MCP client (Claude, Cursor, Antigravity, x402 agent wallets) directly to all **14 live BaseGuard402 tools** with **zero local install**:
+Connect any MCP client (Claude, Cursor, Antigravity, x402 agent wallets) directly to all **15 live BaseGuard402 tools** with **zero local install**:
 
 ```json
 {
@@ -62,6 +62,7 @@ Prefer local **stdio MCP**? This repository also provides a **zero-dependency Py
 | `/api/v1/nft-alpha` | `GET` | **`$0.03`** | `baseguard402_nft_alpha` | Live Base NFT arbitrage spreads (OpenSea, Blur, Magic Eden) & undervalued rare-trait listings. |
 | `/api/v1/smart-money` | `GET` | **`$0.03`** | `baseguard402_smart_money` | Verified Base 3-wallet smart-money consensus signals. |
 | `/api/v1/prediction-edge` | `GET` | **`$0.03`** | `baseguard402_prediction_edge` | Verified Limitless Base prediction-market probability edges. |
+| `/api/v1/defi-yield-radar` | `GET` | **`$0.03`** | `baseguard402_defi_yield_radar` | Live Base Aave V3 + Morpho Blue lending/vault APYs & Hyperliquid perpetual funding-rate carry spreads. |
 | `/api/v1/deep-research` | `POST` | **`$0.05`** | `baseguard402_deep_research` | Real-time fact-checked technical/DeFi research synthesis with primary source citations. |
 | `/api/v1/qa-audit` | `POST` | **`$0.05`** | `baseguard402_qa_audit` | SSRF-safe automated website & JSON-API QA audit (HTTP, TLS, security headers, SEO/a11y, broken links). |
 | `/api/v1/ad-copy` | `POST` | **`$0.08`** | `baseguard402_ad_copy` | Compliant launch & advertising copy package (3 A/B ad variants, X/Farcaster thread, Discord & newsletter pitch). |

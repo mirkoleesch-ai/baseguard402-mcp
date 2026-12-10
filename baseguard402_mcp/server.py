@@ -28,7 +28,7 @@ from typing import Any
 
 DEFAULT_BASE_URL = os.getenv("BASEGUARD402_BASE_URL", "https://x402.baseguard402.xyz").rstrip("/")
 PROTOCOL_VERSION = "2024-11-05"
-SERVER_INFO = {"name": "baseguard402-mcp", "version": "1.5.0"}
+SERVER_INFO = {"name": "baseguard402-mcp", "version": "1.6.0"}
 
 PAYMENT_PROP = {
     "payment_signature": {
@@ -254,6 +254,19 @@ TOOLS: list[dict[str, Any]] = [
             "additionalProperties": False,
         },
     },
+    {
+        "name": "baseguard402_defi_yield_radar",
+        "description": "$0.03 USDC on Base (x402 v2). Live Base Aave V3 + Morpho Blue lending/vault APYs (USDC, WETH, cbBTC) & Hyperliquid perpetual funding-rate carry spreads.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "min_apy_pct": {"type": "number", "default": 2.0, "minimum": 0.0, "maximum": 500.0},
+                "limit": {"type": "integer", "default": 10, "minimum": 1, "maximum": 50},
+                **PAYMENT_PROP,
+            },
+            "additionalProperties": False,
+        },
+    },
 ]
 
 
@@ -268,7 +281,7 @@ def _http_call(
 ) -> tuple[int, dict[str, str], Any]:
     headers: dict[str, str] = {
         "Accept": "application/json",
-        "User-Agent": "baseguard402-mcp/1.0.0",
+        "User-Agent": "baseguard402-mcp/1.6.0",
     }
     raw_body: bytes | None = None
     if body is not None:
@@ -414,6 +427,16 @@ def invoke_tool(name: str, arguments: dict[str, Any] | None = None, *, base_url:
             payload["max_pages"] = int(args["max_pages"])
         code, hdrs, data = _http_call(
             f"{base}/api/v1/pdf-clean", method="POST", body=payload, payment_signature=pay_sig, x_payment=x_pay
+        )
+    elif name == "baseguard402_defi_yield_radar":
+        qs = urllib.parse.urlencode(
+            {
+                "min_apy_pct": float(args.get("min_apy_pct", 2.0)),
+                "limit": int(args.get("limit", 10)),
+            }
+        )
+        code, hdrs, data = _http_call(
+            f"{base}/api/v1/defi-yield-radar?{qs}", method="GET", payment_signature=pay_sig, x_payment=x_pay
         )
     else:
         return {"error": f"Unknown tool: {name}"}

@@ -38,6 +38,7 @@ class BaseGuard402McpTests(unittest.TestCase):
                 "baseguard402_kyb_check",
                 "baseguard402_domain_intel",
                 "baseguard402_pdf_clean",
+                "baseguard402_defi_yield_radar",
             ],
         )
 
@@ -55,6 +56,15 @@ class BaseGuard402McpTests(unittest.TestCase):
         self.assertTrue(res["x402_payment_required"])
         self.assertIn("payment_required_header", res)
         self.assertTrue(mock_call.called)
+
+        with patch.object(
+            server,
+            "_http_call",
+            return_value=(200, {}, {"network": "base", "count": 2}),
+        ) as mock_defi:
+            defi_res = server.invoke_tool("baseguard402_defi_yield_radar", {"min_apy_pct": 5.0, "limit": 5})
+        self.assertEqual(defi_res["http_status"], 200)
+        self.assertIn("/api/v1/defi-yield-radar?min_apy_pct=5.0&limit=5", mock_defi.call_args[0][0])
 
         rpc_reply = server.handle_jsonrpc_message(
             {
