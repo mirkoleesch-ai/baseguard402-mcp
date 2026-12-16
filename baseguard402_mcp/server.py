@@ -3,12 +3,13 @@
 
 Wraps the live BaseGuard402 x402 v2 API Suite (https://x402.baseguard402.xyz) as native
 Model Context Protocol (MCP) tools for Claude Desktop, Cursor, Antigravity, and autonomous agents:
-  - baseguard402_discover       (FREE)       Live x402 v2 manifest & pricing
-  - baseguard402_url_clean      ($0.01 USDC) Clean Web-to-Markdown Extractor
-  - baseguard402_token_audit    ($0.02 USDC) Base ERC-20 Smart-Contract & Honeypot Auditor
-  - baseguard402_nft_alpha      ($0.03 USDC) Base NFT Arbitrage Spreads & Undervalued Traits
-  - baseguard402_nft_valuation  ($0.02 USDC) Base NFT Fair-Value & Liquidity Pricing Oracle
-  - baseguard402_deep_research  ($0.05 USDC) Real-Time Deep Research with Verified Citations
+  - baseguard402_discover       (FREE)        Live x402 v2 manifest & pricing
+  - baseguard402_free_trial     (FREE)        0-USDC live preview (2 custom targets/day)
+  - baseguard402_url_clean      ($0.002 USDC) Clean Web-to-Markdown Extractor
+  - baseguard402_token_audit    ($0.005 USDC) Base ERC-20 Smart-Contract & Honeypot Auditor
+  - baseguard402_nft_alpha      ($0.008 USDC) Base NFT Arbitrage Spreads & Undervalued Traits
+  - baseguard402_nft_valuation  ($0.005 USDC) Base NFT Fair-Value & Liquidity Pricing Oracle
+  - baseguard402_deep_research  ($0.01 USDC)  Real-Time Deep Research with Verified Citations
 
 All paid tools settle natively in Base Mainnet USDC (eip155:8453) via the Coinbase CDP x402 v2
 facilitator. When called without a `payment_signature` / `x_payment` header, the tool returns the
@@ -73,7 +74,7 @@ TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "baseguard402_url_clean",
-        "description": "$0.01 USDC on Base (x402 v2). Extract any public webpage into clean, token-efficient Markdown with token-savings stats.",
+        "description": "$0.002 USDC on Base (x402 v2). Extract any public webpage into clean, token-efficient Markdown with token-savings stats.",
         "inputSchema": {
             "type": "object",
             "required": ["url"],
@@ -87,7 +88,7 @@ TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "baseguard402_token_audit",
-        "description": "$0.02 USDC on Base (x402 v2). Live Base ERC-20 bytecode & Uniswap V3 liquidity risk/honeypot audit (0-100 risk score).",
+        "description": "$0.005 USDC on Base (x402 v2). Live Base ERC-20 bytecode & Uniswap V3 liquidity risk/honeypot audit (0-100 risk score).",
         "inputSchema": {
             "type": "object",
             "required": ["token_address"],
@@ -103,7 +104,7 @@ TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "baseguard402_nft_alpha",
-        "description": "$0.03 USDC on Base (x402 v2). Live Base NFT arbitrage spreads (OpenSea, Blur, Magic Eden) and undervalued rare-trait feed.",
+        "description": "$0.008 USDC on Base (x402 v2). Live Base NFT arbitrage spreads (OpenSea, Blur, Magic Eden) and undervalued rare-trait feed.",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -117,7 +118,7 @@ TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "baseguard402_nft_valuation",
-        "description": "$0.02 USDC on Base (x402 v2). Deterministic Base NFT fair-minimum valuation & WETH bid-liquidity depth oracle.",
+        "description": "$0.005 USDC on Base (x402 v2). Deterministic Base NFT fair-minimum valuation & WETH bid-liquidity depth oracle.",
         "inputSchema": {
             "type": "object",
             "required": ["contract_address", "token_id"],
@@ -138,7 +139,7 @@ TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "baseguard402_deep_research",
-        "description": "$0.05 USDC on Base (x402 v2). Real-time fact-checked deep research synthesis backed by primary source URLs.",
+        "description": "$0.01 USDC on Base (x402 v2). Real-time fact-checked deep research synthesis backed by primary source URLs.",
         "inputSchema": {
             "type": "object",
             "required": ["query"],
@@ -152,7 +153,7 @@ TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "baseguard402_smart_money",
-        "description": "$0.03 USDC on Base (x402 v2). Verified Base 3-wallet smart-money consensus signals.",
+        "description": "$0.008 USDC on Base (x402 v2). Verified Base 3-wallet smart-money consensus signals.",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -165,7 +166,7 @@ TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "baseguard402_prediction_edge",
-        "description": "$0.03 USDC on Base (x402 v2). Verified Limitless Base prediction-market probability edges.",
+        "description": "$0.008 USDC on Base (x402 v2). Verified Limitless Base prediction-market probability edges.",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -179,7 +180,7 @@ TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "baseguard402_qa_audit",
-        "description": "$0.05 USDC on Base (x402 v2). SSRF-safe automated website & JSON-API QA audit (HTTP, TLS, security headers, SEO/a11y, broken links).",
+        "description": "$0.01 USDC on Base (x402 v2). SSRF-safe automated website & JSON-API QA audit (HTTP, TLS, security headers, SEO/a11y, broken links).",
         "inputSchema": {
             "type": "object",
             "required": ["url"],
@@ -193,7 +194,7 @@ TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "baseguard402_ad_copy",
-        "description": "$0.08 USDC on Base (x402 v2). Compliant launch & advertising copy package (A/B ad variants, X/Farcaster thread, Discord & newsletter pitch).",
+        "description": "$0.01 USDC on Base (x402 v2). Compliant launch & advertising copy package (A/B ad variants, X/Farcaster thread, Discord & newsletter pitch).",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -209,7 +210,7 @@ TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "baseguard402_x402_verify",
-        "description": "$0.01 USDC on Base (x402 v2). Verify any public x402 endpoint before paying (HTTP 402 headers, Base USDC payTo, /.well-known/x402 & OpenAPI).",
+        "description": "$0.002 USDC on Base (x402 v2). Verify any public x402 endpoint before paying (HTTP 402 headers, Base USDC payTo, /.well-known/x402 & OpenAPI).",
         "inputSchema": {
             "type": "object",
             "required": ["url"],
@@ -223,7 +224,7 @@ TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "baseguard402_wallet_score",
-        "description": "$0.02 USDC on Base (x402 v2). On-chain Base wallet reputation & anti-Sybil score (0-100, ETH/WETH/USDC balances, nonce activity, EOA vs. contract).",
+        "description": "$0.005 USDC on Base (x402 v2). On-chain Base wallet reputation & anti-Sybil score (0-100, ETH/WETH/USDC balances, nonce activity, EOA vs. contract).",
         "inputSchema": {
             "type": "object",
             "required": ["wallet_address"],
@@ -236,7 +237,7 @@ TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "baseguard402_kyb_check",
-        "description": "$0.02 USDC on Base (x402 v2). Live EU-VAT (VIES) verification + deterministic FATF/OFAC/EU sanctioned-jurisdiction screening & legal-form/name check.",
+        "description": "$0.005 USDC on Base (x402 v2). Live EU-VAT (VIES) verification + deterministic FATF/OFAC/EU sanctioned-jurisdiction screening & legal-form/name check.",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -250,7 +251,7 @@ TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "baseguard402_domain_intel",
-        "description": "$0.01 USDC on Base (x402 v2). SSRF-safe domain, TLS/SSL certificate expiry, DNS/MX, SPF & DMARC email-auth, and RDAP domain-age phishing-risk trust score (0-100).",
+        "description": "$0.002 USDC on Base (x402 v2). SSRF-safe domain, TLS/SSL certificate expiry, DNS/MX, SPF & DMARC email-auth, and RDAP domain-age phishing-risk trust score (0-100).",
         "inputSchema": {
             "type": "object",
             "required": ["domain"],
@@ -263,7 +264,7 @@ TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "baseguard402_pdf_clean",
-        "description": "$0.02 USDC on Base (x402 v2). SSRF-safe public PDF-to-Markdown & metadata extractor (whitepapers, invoices, docs, up to 4 MB).",
+        "description": "$0.005 USDC on Base (x402 v2). SSRF-safe public PDF-to-Markdown & metadata extractor (whitepapers, invoices, docs, up to 4 MB).",
         "inputSchema": {
             "type": "object",
             "required": ["url"],
@@ -278,7 +279,7 @@ TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "baseguard402_defi_yield_radar",
-        "description": "$0.03 USDC on Base (x402 v2). Live Base Aave V3 + Morpho Blue lending/vault APYs (USDC, WETH, cbBTC) & Hyperliquid perpetual funding-rate carry spreads.",
+        "description": "$0.008 USDC on Base (x402 v2). Live Base Aave V3 + Morpho Blue lending/vault APYs (USDC, WETH, cbBTC) & Hyperliquid perpetual funding-rate carry spreads.",
         "inputSchema": {
             "type": "object",
             "properties": {
