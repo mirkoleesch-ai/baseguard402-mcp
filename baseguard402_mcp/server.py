@@ -52,6 +52,26 @@ TOOLS: list[dict[str, Any]] = [
         },
     },
     {
+        "name": "baseguard402_free_trial",
+        "description": "FREE (0 USDC, no payment needed). Preview BaseGuard402 live intelligence (up to 2 custom targets/day across domain_intel, wallet_score, kyb_check, x402_verify, or token_audit; omit target for unlimited cached showcase).",
+        "inputSchema": {
+            "type": "object",
+            "required": ["tool"],
+            "properties": {
+                "tool": {
+                    "type": "string",
+                    "enum": ["domain_intel", "wallet_score", "kyb_check", "x402_verify", "token_audit"],
+                    "description": "Which BaseGuard402 tool to preview for free.",
+                },
+                "target": {
+                    "type": "string",
+                    "description": "Optional domain, Base 0x wallet/token, EU VAT ID, or x402 URL (omit for instant showcase preview).",
+                },
+            },
+            "additionalProperties": False,
+        },
+    },
+    {
         "name": "baseguard402_url_clean",
         "description": "$0.01 USDC on Base (x402 v2). Extract any public webpage into clean, token-efficient Markdown with token-savings stats.",
         "inputSchema": {
@@ -136,7 +156,7 @@ TOOLS: list[dict[str, Any]] = [
         "inputSchema": {
             "type": "object",
             "properties": {
-                "signal_type": {"type": "string", "default": "ALL"},
+                "signal_type": {"type": "string", "enum": ["ALL", "TOKEN_BUY", "NFT_MINT"], "default": "ALL"},
                 "limit": {"type": "integer", "default": 15, "minimum": 1, "maximum": 50},
                 **PAYMENT_PROP,
             },
@@ -149,6 +169,8 @@ TOOLS: list[dict[str, Any]] = [
         "inputSchema": {
             "type": "object",
             "properties": {
+                "min_edge_pct": {"type": "number", "default": 15.0, "minimum": 0.0, "maximum": 95.0},
+                "side": {"type": "string", "enum": ["ALL", "YES", "NO"], "default": "ALL"},
                 "limit": {"type": "integer", "default": 15, "minimum": 1, "maximum": 50},
                 **PAYMENT_PROP,
             },
@@ -322,6 +344,13 @@ def invoke_tool(name: str, arguments: dict[str, Any] | None = None, *, base_url:
         code, _hdrs, data = _http_call(f"{base}/.well-known/x402.json", method="GET", timeout=15.0)
         return {"http_status": code, "data": data}
 
+    if name == "baseguard402_free_trial":
+        payload = {"tool": str(args.get("tool") or "domain_intel").strip()}
+        if args.get("target"):
+            payload["target"] = str(args["target"]).strip()
+        code, _hdrs, data = _http_call(f"{base}/api/v1/trial", method="POST", body=payload, timeout=30.0)
+        return {"http_status": code, "data": data}
+
     if name == "baseguard402_url_clean":
         payload = {"url": str(args.get("url") or "").strip()}
         if args.get("max_chars") is not None:
@@ -375,7 +404,13 @@ def invoke_tool(name: str, arguments: dict[str, Any] | None = None, *, base_url:
             f"{base}/api/v1/smart-money?{qs}", method="GET", payment_signature=pay_sig, x_payment=x_pay
         )
     elif name == "baseguard402_prediction_edge":
-        qs = urllib.parse.urlencode({"limit": int(args.get("limit", 15))})
+        qs = urllib.parse.urlencode(
+            {
+                "min_edge_pct": float(args.get("min_edge_pct", 15.0)),
+                "side": str(args.get("side", "ALL")),
+                "limit": int(args.get("limit", 15)),
+            }
+        )
         code, hdrs, data = _http_call(
             f"{base}/api/v1/prediction-edge?{qs}", method="GET", payment_signature=pay_sig, x_payment=x_pay
         )
@@ -448,7 +483,8 @@ def invoke_tool(name: str, arguments: dict[str, Any] | None = None, *, base_url:
             out["payment_required_header"] = hdrs["payment-required"]
         out["instructions"] = (
             "HTTP 402 Payment Required (x402 v2, Base Mainnet USDC). Sign an EIP-3009 authorization "
-            "for the quoted micro-USDC amount and re-call this tool with `payment_signature`."
+            "and re-call with `payment_signature`, OR submit a settled Base Mainnet USDC 0x tx hash via `x_payment`, "
+            "OR call `baseguard402_free_trial` first for a 0-USDC live preview."
         )
     return out
 

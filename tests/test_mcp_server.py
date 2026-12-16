@@ -24,6 +24,7 @@ class BaseGuard402McpTests(unittest.TestCase):
             names,
             [
                 "baseguard402_discover",
+                "baseguard402_free_trial",
                 "baseguard402_url_clean",
                 "baseguard402_token_audit",
                 "baseguard402_nft_alpha",
@@ -66,18 +67,42 @@ class BaseGuard402McpTests(unittest.TestCase):
         self.assertEqual(defi_res["http_status"], 200)
         self.assertIn("/api/v1/defi-yield-radar?min_apy_pct=5.0&limit=5", mock_defi.call_args[0][0])
 
-        rpc_reply = server.handle_jsonrpc_message(
-            {
-                "jsonrpc": "2.0",
-                "id": 3,
-                "method": "tools/call",
-                "params": {"name": "baseguard402_discover", "arguments": {}},
-            }
-        )
+        with patch.object(
+            server,
+            "_http_call",
+            return_value=(200, {}, {"x402Version": 2, "endpoints": 15}),
+        ):
+            rpc_reply = server.handle_jsonrpc_message(
+                {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {"name": "baseguard402_discover", "arguments": {}},
+                }
+            )
         assert rpc_reply is not None
         self.assertFalse(rpc_reply["result"]["isError"])
         parsed_text = json.loads(rpc_reply["result"]["content"][0]["text"])
-        self.assertIn("http_status", parsed_text)
+        self.assertEqual(parsed_text["http_status"], 200)
+
+        with patch.object(
+            server,
+            "_http_call",
+            return_value=(200, {}, {"trial_mode": True}),
+        ) as mock_trial:
+            tr_res = server.invoke_tool("baseguard402_free_trial", {"tool": "domain_intel", "target": "base.org"})
+        self.assertEqual(tr_res["http_status"], 200)
+        self.assertIn("/api/v1/trial", mock_trial.call_args[0][0])
+
+        with patch.object(
+            server,
+            "_http_call",
+            return_value=(200, {}, {"edges": []}),
+        ) as mock_pred:
+            pr_res = server.invoke_tool("baseguard402_prediction_edge", {"min_edge_pct": 20.0, "side": "YES", "limit": 8})
+        self.assertEqual(pr_res["http_status"], 200)
+        self.assertIn("min_edge_pct=20.0", mock_pred.call_args[0][0])
+        self.assertIn("side=YES", mock_pred.call_args[0][0])
 
 
 if __name__ == "__main__":
