@@ -54,14 +54,29 @@ TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "baseguard402_free_trial",
-        "description": "FREE (0 USDC, no payment needed). Preview BaseGuard402 live intelligence (up to 2 custom targets/day across domain_intel, wallet_score, kyb_check, x402_verify, or token_audit; omit target for unlimited cached showcase).",
+        "description": "FREE (0 USDC, no payment needed). Preview any of 14 BaseGuard402 live intelligence tools (up to 2 custom targets/day; omit target for unlimited cached showcase).",
         "inputSchema": {
             "type": "object",
             "required": ["tool"],
             "properties": {
                 "tool": {
                     "type": "string",
-                    "enum": ["domain_intel", "wallet_score", "kyb_check", "x402_verify", "token_audit"],
+                    "enum": [
+                        "domain_intel",
+                        "wallet_score",
+                        "kyb_check",
+                        "x402_verify",
+                        "token_audit",
+                        "url_clean",
+                        "pdf_clean",
+                        "nft_valuation",
+                        "nft_alpha",
+                        "smart_money",
+                        "prediction_edge",
+                        "defi_yield_radar",
+                        "qa_audit",
+                        "ad_copy",
+                    ],
                     "description": "Which BaseGuard402 tool to preview for free.",
                 },
                 "target": {
