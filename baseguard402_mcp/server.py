@@ -29,7 +29,7 @@ from typing import Any
 
 DEFAULT_BASE_URL = os.getenv("BASEGUARD402_BASE_URL", "https://x402.baseguard402.xyz").rstrip("/")
 PROTOCOL_VERSION = "2024-11-05"
-SERVER_INFO = {"name": "baseguard402-mcp", "version": "1.6.0"}
+SERVER_INFO = {"name": "baseguard402-mcp", "version": "1.6.1"}
 
 PAYMENT_PROP = {
     "payment_signature": {
@@ -319,7 +319,7 @@ def _http_call(
 ) -> tuple[int, dict[str, str], Any]:
     headers: dict[str, str] = {
         "Accept": "application/json",
-        "User-Agent": "baseguard402-mcp/1.6.0",
+        "User-Agent": "baseguard402-mcp/1.6.1",
     }
     raw_body: bytes | None = None
     if body is not None:
