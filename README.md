@@ -1,4 +1,6 @@
 # BaseGuard402 — x402 v2 Base Mainnet API Suite & MCP Server
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-mirkoleesch-ai-baseguard402-mcp-106b9a44/badge.svg)](https://www.tensorblock.co/mcp/servers/github-mirkoleesch-ai-baseguard402-mcp-106b9a44)
+
 
 [![x402 v2](https://img.shields.io/badge/x402-v2%20Base%20USDC-0052FF)](https://x402.baseguard402.xyz/.well-known/x402.json)
 [![Remote MCP](https://img.shields.io/badge/MCP-Remote%20HTTP%20%2B%20stdio-10B981)](https://x402.baseguard402.xyz/mcp)
