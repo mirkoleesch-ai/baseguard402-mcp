@@ -1,0 +1,36 @@
+{
+  "name": "@baseguard402/agentkit-action-provider",
+  "version": "1.0.0",
+  "description": "Coinbase AgentKit ActionProvider for BaseGuard402 — pre-payment x402 payee verification (RFC 8785 JCS + x402payto1), Base ERC-20 honeypot audits, wallet anti-Sybil scoring, and RDAP/TLS domain phishing defense.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@coinbase/agentkit": ">=0.4.0",
+    "zod": "^3.22.0"
+  },
+  "keywords": [
+    "coinbase",
+    "agentkit",
+    "x402",
+    "base",
+    "usdc",
+    "security",
+    "erc20",
+    "honeypot",
+    "baseguard402"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mirkoleesch-ai/baseguard402-mcp.git",
+    "directory": "integrations/coinbase-agentkit-baseguard402"
+  }
+}
