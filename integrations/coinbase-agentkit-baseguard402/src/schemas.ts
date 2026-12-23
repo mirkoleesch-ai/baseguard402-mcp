@@ -1,5 +1,50 @@
 import { z } from "zod";
 
+export const PaymentPolicySchema = z
+  .object({
+    policy_id: z
+      .string()
+      .max(128)
+      .optional()
+      .describe("Optional human/operator policy identifier (e.g. 'prokura-prod-v1')."),
+    allowed_payees: z
+      .array(z.string())
+      .optional()
+      .describe("Optional deterministic allowlist of permitted payTo wallet/contract addresses."),
+    blocked_payees: z
+      .array(z.string())
+      .optional()
+      .describe("Optional deterministic blocklist of forbidden payTo addresses."),
+    allowed_hosts: z
+      .array(z.string())
+      .optional()
+      .describe("Optional allowlist of seller hostnames or '*.domain.tld' wildcards."),
+    allowed_networks: z
+      .array(z.string())
+      .optional()
+      .describe("Optional allowlist of CAIP-2 network identifiers (e.g. ['eip155:8453'])."),
+    max_amount_usdc: z
+      .number()
+      .nonnegative()
+      .optional()
+      .describe("Optional maximum permitted per-transaction payment amount in USDC (e.g. 0.01)."),
+    require_verified_payto: z
+      .boolean()
+      .optional()
+      .describe("When true, requires a verified _x402-payto DNS TXT or /.well-known/x402-payto.json seller proof."),
+    max_dns_label_distance: z
+      .number()
+      .int()
+      .nonnegative()
+      .optional()
+      .describe("Optional maximum DNS parent-fallback label distance (0 requires exact host _x402-payto match)."),
+    human_signature: z
+      .union([z.string(), z.record(z.unknown())])
+      .optional()
+      .describe("Optional human-signed mandate metadata (e.g. Prokura policy signature) bound into policy_digest."),
+  })
+  .strip();
+
 export const VerifyX402PayeeSchema = z
   .object({
     url: z
@@ -10,6 +55,9 @@ export const VerifyX402PayeeSchema = z
       .enum(["GET", "POST"])
       .default("GET")
       .describe("HTTP method used by the target x402 resource."),
+    policy: PaymentPolicySchema.optional().describe(
+      "Optional deterministic payment policy evaluated into a signed RFC 8032 Ed25519 decision_receipt."
+    ),
   })
   .strip();
 

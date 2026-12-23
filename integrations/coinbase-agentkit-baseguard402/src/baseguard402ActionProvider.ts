@@ -4,6 +4,7 @@ import {
   AuditBaseTokenSchema,
   CheckDomainIntelSchema,
   FreeTrialPreviewSchema,
+  PaymentPolicySchema,
   ScoreBaseWalletSchema,
   VerifyX402PayeeSchema,
 } from "./schemas";
@@ -21,6 +22,12 @@ export interface BaseGuard402ActionProviderConfig {
   fetchFn?: typeof fetch;
   /** Request timeout in milliseconds (default: 15000) */
   timeoutMs?: number;
+  /**
+   * Optional default operator/human-signed payment policy (e.g. Prokura mandate:
+   * allowed_payees, allowed_hosts, max_amount_usdc, require_verified_payto, human_signature)
+   * evaluated deterministically and bound into every signed Ed25519 `decision_receipt`.
+   */
+  defaultPolicy?: z.infer<typeof PaymentPolicySchema>;
 }
 
 const DEFAULT_BASE_URL = "https://x402.baseguard402.xyz";
@@ -33,12 +40,14 @@ export class BaseGuard402ActionProvider extends ActionProvider<WalletProvider> {
   private readonly baseUrl: string;
   private readonly fetchImpl: typeof fetch;
   private readonly timeoutMs: number;
+  private readonly defaultPolicy?: z.infer<typeof PaymentPolicySchema>;
 
   constructor(config: BaseGuard402ActionProviderConfig = {}) {
     super("baseguard402", []);
     this.baseUrl = (config.baseUrl || DEFAULT_BASE_URL).replace(/\/+$/, "");
     this.fetchImpl = config.fetchFn || globalThis.fetch.bind(globalThis);
     this.timeoutMs = config.timeoutMs ?? 15_000;
+    this.defaultPolicy = config.defaultPolicy;
   }
 
   private async postJson(path: string, payload: Record<string, unknown>): Promise<string> {
@@ -87,22 +96,25 @@ export class BaseGuard402ActionProvider extends ActionProvider<WalletProvider> {
     return this.postJson("/api/v1/trial", {
       tool: args.tool,
       ...(args.target ? { target: args.target } : {}),
+      ...(this.defaultPolicy ? { policy: this.defaultPolicy } : {}),
     });
   }
 
   @CreateAction({
     name: "baseguard402_verify_x402_payee",
     description:
-      "Verify an unknown x402 endpoint before paying ($0.002 USDC via x402 v2 on Base): validates HTTP 402 PAYMENT-REQUIRED headers, Base USDC payTo recipient, x402payto1 seller payout proof, and returns RFC 8785 JCS requirement_hash.",
+      "Verify an unknown x402 endpoint before paying ($0.002 USDC via x402 v2 on Base): validates HTTP 402 PAYMENT-REQUIRED headers, Base USDC payTo recipient, _x402-payto DNS/site seller proof, evaluates deterministic payment policy rules (allowed_payees, max_amount_usdc, require_verified_payto), and returns a signed RFC 8032 Ed25519 decision_receipt bound to selected_requirement_digest.",
     schema: VerifyX402PayeeSchema,
   })
   async verifyX402Payee(
     _walletProvider: WalletProvider,
     args: z.infer<typeof VerifyX402PayeeSchema>
   ): Promise<string> {
+    const effectivePolicy = args.policy ?? this.defaultPolicy;
     return this.postJson("/api/v1/x402-verify", {
       url: args.url,
       method: args.method,
+      ...(effectivePolicy ? { policy: effectivePolicy } : {}),
     });
   }
 
