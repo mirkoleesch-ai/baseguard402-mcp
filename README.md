@@ -2,10 +2,17 @@
 
 [![x402 v2](https://img.shields.io/badge/x402-v2%20Base%20USDC-0052FF)](https://x402.baseguard402.xyz/.well-known/x402.json)
 [![Remote MCP](https://img.shields.io/badge/MCP-Remote%20HTTP%20%2B%20stdio-10B981)](https://x402.baseguard402.xyz/mcp)
+[![Glama MCP](https://glama.ai/mcp/servers/mirkoleesch-ai/baseguard402-mcp/badge)](https://glama.ai/mcp/servers/@mirkoleesch-ai/baseguard402-mcp)
 [![Zero Dependencies](https://img.shields.io/badge/Python-Zero%20Deps-3776AB)](https://github.com/mirkoleesch-ai/baseguard402-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 **BaseGuard402** (`https://x402.baseguard402.xyz`) is a live, pay-per-call **x402 v2** microservice suite on **Base Mainnet (`eip155:8453`)** settled in **USDC** via the official Coinbase CDP Facilitator — **no API keys, no signup, no subscriptions**.
+
+### 🔎 Glama MCP Directory & Online Inspector
+
+You can inspect and test **BaseGuard402** on Glama before installing locally:
+- **Glama MCP Server Listing:** [https://glama.ai/mcp/servers/@mirkoleesch-ai/baseguard402-mcp](https://glama.ai/mcp/servers/@mirkoleesch-ai/baseguard402-mcp) ([Connector](https://glama.ai/mcp/connectors/xyz.baseguard402.x402/baseguard402)) — browse all 16 tools, input/output schemas, and server quality score.
+- **Test Online:** Try the zero-cost `free_trial_preview` and deterministic `x402-decision-v1` Ed25519 receipts directly in [Glama MCP Inspector](https://glama.ai/mcp/inspector).
 
 ### ⚡ Zero-Install Remote MCP Server (Streamable HTTP)
 
