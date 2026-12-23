@@ -6,7 +6,17 @@ export const PaymentPolicySchema = z
       .string()
       .max(128)
       .optional()
-      .describe("Optional human/operator policy identifier (e.g. 'prokura-prod-v1')."),
+      .describe("Optional human/operator policy identifier (auto-populated from Prokura VC mandateId when omitted)."),
+    mandate_id: z
+      .string()
+      .max(128)
+      .optional()
+      .describe("Optional mandate identifier (e.g. Prokura ULID '01M8C99TD64W7PVCKF0X97TESV'; auto-extracted from human_signature.id)."),
+    intent_hash: z
+      .string()
+      .max(160)
+      .optional()
+      .describe("Optional caller intent hash (e.g. Prokura nachweis/v1 'sha256:...') bound directly into decision_receipt.payload."),
     allowed_payees: z
       .array(z.string())
       .optional()
@@ -23,11 +33,32 @@ export const PaymentPolicySchema = z
       .array(z.string())
       .optional()
       .describe("Optional allowlist of CAIP-2 network identifiers (e.g. ['eip155:8453'])."),
+    allowed_rails: z
+      .array(z.string())
+      .optional()
+      .describe("Optional payment rail allowlist (e.g. ['x402']); auto-extracted from Prokura VC scope.rails."),
     max_amount_usdc: z
       .number()
       .nonnegative()
       .optional()
-      .describe("Optional maximum permitted per-transaction payment amount in USDC (e.g. 0.01)."),
+      .describe("Optional maximum permitted per-transaction payment amount in USDC (auto-extracted from Prokura VC scope.capPerTx)."),
+    four_eyes_above_usdc: z
+      .number()
+      .nonnegative()
+      .optional()
+      .describe("Optional 4-eyes step-up threshold in USDC (auto-extracted from Prokura VC scope.fourEyesAbove; escalates unless step_up_approved is true)."),
+    step_up_approved: z
+      .boolean()
+      .optional()
+      .describe("Whether a human step-up approval has been granted for amounts above four_eyes_above_usdc."),
+    valid_from: z
+      .string()
+      .optional()
+      .describe("Optional ISO-8601 mandate activation timestamp (auto-extracted from W3C VC validFrom)."),
+    valid_until: z
+      .string()
+      .optional()
+      .describe("Optional ISO-8601 mandate expiry timestamp (auto-extracted from W3C VC validUntil)."),
     require_verified_payto: z
       .boolean()
       .optional()
@@ -41,7 +72,7 @@ export const PaymentPolicySchema = z
     human_signature: z
       .union([z.string(), z.record(z.unknown())])
       .optional()
-      .describe("Optional human-signed mandate metadata (e.g. Prokura policy signature) bound into policy_digest."),
+      .describe("Optional human-signed mandate VC (e.g. Prokura W3C AgentAuthorityCredential with eddsa-rdfc-2022 proof) auto-mapped & bound into policy_digest."),
   })
   .strip();
 
