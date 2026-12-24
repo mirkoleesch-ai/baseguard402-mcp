@@ -12,5 +12,6 @@ elif [[ -n "${MCP_REGISTRY_ED25519_KEY:-}" ]]; then
   ./mcp-publisher login http --domain=x402.baseguard402.xyz --private-key="$CLEAN_KEY"
   ./mcp-publisher publish
 else
-  echo "Custom domain namespace ($SRV_NAME): set MCP_REGISTRY_ED25519_KEY to publish via domain Ed25519 proof."
+  echo "::error::Custom domain namespace ($SRV_NAME): set the MCP_REGISTRY_ED25519_KEY secret to publish via domain Ed25519 proof."
+  exit 1
 fi

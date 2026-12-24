@@ -6,3 +6,4 @@ build/
 *.egg-info/
 .DS_Store
 .env
+.mcp_registry_keys/
