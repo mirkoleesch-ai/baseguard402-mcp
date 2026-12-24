@@ -93,17 +93,18 @@ export class BaseGuard402ActionProvider extends ActionProvider<WalletProvider> {
     _walletProvider: WalletProvider,
     args: z.infer<typeof FreeTrialPreviewSchema>
   ): Promise<string> {
+    const effectivePolicy = args.policy ?? this.defaultPolicy;
     return this.postJson("/api/v1/trial", {
       tool: args.tool,
       ...(args.target ? { target: args.target } : {}),
-      ...(this.defaultPolicy ? { policy: this.defaultPolicy } : {}),
+      ...(effectivePolicy ? { policy: effectivePolicy } : {}),
     });
   }
 
   @CreateAction({
     name: "baseguard402_verify_x402_payee",
     description:
-      "Verify an unknown x402 endpoint before paying ($0.002 USDC via x402 v2 on Base): validates HTTP 402 PAYMENT-REQUIRED headers, Base USDC payTo recipient, _x402-payto DNS/site seller proof, evaluates deterministic payment policy rules (allowed_payees, max_amount_usdc, require_verified_payto), and returns a signed RFC 8032 Ed25519 decision_receipt bound to selected_requirement_digest.",
+      "Verify an unknown x402 endpoint before paying ($0.002 USDC via x402 v2 on Base): validates HTTP 402 PAYMENT-REQUIRED headers, Base USDC payTo recipient + on-chain bytecode custody (EOA vs EIP-7702 delegation vs EIP-1967/1822/1167 proxy), _x402-payto DNS/site seller proof, evaluates deterministic payment policy rules, and returns a signed RFC 8032 Ed25519 decision_receipt pinning requirement_digest, pay_to_custody, and execution_mode.",
     schema: VerifyX402PayeeSchema,
   })
   async verifyX402Payee(

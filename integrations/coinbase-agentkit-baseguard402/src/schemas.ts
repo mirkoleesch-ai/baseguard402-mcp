@@ -63,6 +63,14 @@ export const PaymentPolicySchema = z
       .boolean()
       .optional()
       .describe("When true, requires a verified _x402-payto DNS TXT or /.well-known/x402-payto.json seller proof."),
+    disallow_mutable_payto_custody: z
+      .boolean()
+      .optional()
+      .describe("When true, refuses mutable on-chain payTo custody (EIP-7702 delegated EOAs or upgradeable EIP-1967/EIP-1822 proxies) unless the delegate/implementation is pinned in allowed_custody_targets."),
+    allowed_custody_targets: z
+      .array(z.string())
+      .optional()
+      .describe("Optional deterministic allowlist of permitted on-chain delegate or proxy implementation addresses for payTo chain-of-custody pinning."),
     max_dns_label_distance: z
       .number()
       .int()
@@ -143,5 +151,8 @@ export const FreeTrialPreviewSchema = z
       .string()
       .optional()
       .describe("Optional custom URL, domain, 0x address, or EU VAT ID (omit for instant cached live showcase)."),
+    policy: PaymentPolicySchema.optional().describe(
+      "Optional deterministic payment policy evaluated into a signed Ed25519 decision_receipt (stamped with execution_mode 'trial_live' or 'trial_cached_sample')."
+    ),
   })
   .strip();
