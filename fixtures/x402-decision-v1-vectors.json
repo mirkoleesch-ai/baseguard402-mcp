@@ -1,0 +1,330 @@
+{
+  "schema": "baseguard402-x402-decision-v1-conformance",
+  "public_key": {
+    "version": 1,
+    "spec": "x402-decision-v1",
+    "issuer": "https://x402.baseguard402.xyz",
+    "signature_scheme": "ed25519-rfc8032",
+    "canonical_scheme": "jcs-rfc8785",
+    "signer_public_key": "b26ba3d2a5c14b6f5cf2ab25e3fe6212f32eb25e0bda946a48182accda7a8374",
+    "public_key_spki_der_base64": "MCowBQYDK2VwAyEAsmuj0qXBS29c8qsl4/5iEvMusl4L2pRqSBgqzNp6g3Q=",
+    "jwk": {
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "use": "sig",
+      "alg": "EdDSA",
+      "x": "smuj0qXBS29c8qsl4_5iEvMusl4L2pRqSBgqzNp6g3Q"
+    }
+  },
+  "vectors": [
+    {
+      "id": "eip7702_unpinned_refused",
+      "input_policy": {
+        "policy_id": "custody-demo-v1",
+        "require_verified_payto": true,
+        "disallow_mutable_payto_custody": true
+      },
+      "expected_decision": "refused",
+      "expected_reason_codes": [
+        "MUTABLE_PAYTO_CUSTODY_DISALLOWED"
+      ],
+      "expected_policy_digest": "048d1ce582ef60ea7e7b77819fe165558ccfd48463e913d0a8a4af47e7f12f3a",
+      "probe_snapshot": {
+        "http_status": 402,
+        "url": "https://x402.baseguard402.xyz/api/v1/kyb-check",
+        "selected_requirement_digest": "360aec649e835aa6516e3f6a3f2ec6ff29d8ead80d023774970a64af2197192b",
+        "requirement_hashes": [
+          {
+            "digest": "360aec649e835aa6516e3f6a3f2ec6ff29d8ead80d023774970a64af2197192b",
+            "scheme": "jcs-rfc8785",
+            "advisory_index": 0,
+            "index": 0,
+            "is_duplicate_offer": false,
+            "network": "eip155:8453",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "payTo": "0x811B8434b8365b48373a4620C1b9C8436Ea9833b",
+            "amount": "5000"
+          }
+        ],
+        "payout_proof": {
+          "checked_field": "payTo",
+          "status": "verified",
+          "level": "dns",
+          "source": "dns+well_known",
+          "matched_address": "0x811B8434b8365b48373a4620C1b9C8436Ea9833b",
+          "matched_host": "x402.baseguard402.xyz",
+          "dns_match_scope": "exact",
+          "dns_label_distance": 0,
+          "recommended_action": "allow"
+        },
+        "beneficiary_check": {
+          "declared": false,
+          "beneficiary": null,
+          "beneficiary_source": null,
+          "claim_location": null,
+          "bound_in_requirement_hash": false,
+          "status": "not_declared",
+          "recommended_action": "allow"
+        },
+        "pay_to_custody": {
+          "address": "0x811b8434b8365b48373a4620c1b9c8436ea9833b",
+          "network": "eip155:8453",
+          "kind": "eip7702_delegated",
+          "bytecode_bytes": 23,
+          "code_sha256": "e2b8058ebac7d6b7f1496596a6508894891adab1c1ef9712a4a5d50ff32e5267",
+          "delegate_or_implementation": "0x7702cb554e6bfb442cb743a7df23154544a7176c",
+          "is_mutable_custody": true,
+          "block_number": 75466273
+        },
+        "execution_mode": "trial_cached_sample"
+      },
+      "decision_receipt": {
+        "payload": {
+          "version": "x402-decision-v1",
+          "issued_at": "2026-12-26T11:13:50+00:00",
+          "execution_mode": "trial_cached_sample",
+          "url": "https://x402.baseguard402.xyz/api/v1/kyb-check",
+          "decision": "refused",
+          "effective_policy_action": "block",
+          "reason_codes": [
+            "MUTABLE_PAYTO_CUSTODY_DISALLOWED"
+          ],
+          "requirement_digest": "360aec649e835aa6516e3f6a3f2ec6ff29d8ead80d023774970a64af2197192b",
+          "policy_digest": "048d1ce582ef60ea7e7b77819fe165558ccfd48463e913d0a8a4af47e7f12f3a",
+          "policy_id": "custody-demo-v1",
+          "mandate_id": null,
+          "intent_hash": null,
+          "checked_pay_to": "0x811B8434b8365b48373a4620C1b9C8436Ea9833b",
+          "pay_to_custody": {
+            "address": "0x811b8434b8365b48373a4620c1b9c8436ea9833b",
+            "network": "eip155:8453",
+            "kind": "eip7702_delegated",
+            "code_sha256": "e2b8058ebac7d6b7f1496596a6508894891adab1c1ef9712a4a5d50ff32e5267",
+            "delegate_or_implementation": "0x7702cb554e6bfb442cb743a7df23154544a7176c",
+            "is_mutable_custody": true,
+            "block_number": 75466273
+          },
+          "amount_usdc": "0.005",
+          "network": "eip155:8453"
+        },
+        "canonical_scheme": "jcs-rfc8785",
+        "payload_digest": "8c9b49cde5f487b42d1578946cd329af29aff886c10e8469af2fc1fd2c402af1",
+        "signature_scheme": "ed25519-rfc8032",
+        "signer_public_key": "b26ba3d2a5c14b6f5cf2ab25e3fe6212f32eb25e0bda946a48182accda7a8374",
+        "public_key_spki_der_base64": "MCowBQYDK2VwAyEAsmuj0qXBS29c8qsl4/5iEvMusl4L2pRqSBgqzNp6g3Q=",
+        "key_discovery_url": "https://x402.baseguard402.xyz/.well-known/x402-decision-key.json",
+        "signature": "6f941fb399ef18aa70b6b02ab65f0ff46d1add03fbee0ec9089a8f1cac00c37f3807c403e24d92d09a788ddb61c1f3c8e329bcc20ded4b79c93e878c468c3301"
+      }
+    },
+    {
+      "id": "eip7702_pinned_allowed",
+      "input_policy": {
+        "policy_id": "custody-demo-v1",
+        "require_verified_payto": true,
+        "disallow_mutable_payto_custody": true,
+        "allowed_custody_targets": [
+          "0x7702cb554e6bfb442cb743a7df23154544a7176c"
+        ]
+      },
+      "expected_decision": "allowed",
+      "expected_reason_codes": [
+        "CANONICAL_HTTP_402",
+        "PAYTO_VERIFIED_DNS",
+        "PAYTO_CUSTODY_TARGET_MATCH",
+        "IMMUTABLE_PAYTO_CUSTODY_OK"
+      ],
+      "expected_policy_digest": "d6a0438c6eff1c5932d83b3857b71f01adf09fce07892c09af2755580a322b29",
+      "probe_snapshot": {
+        "http_status": 402,
+        "url": "https://x402.baseguard402.xyz/api/v1/kyb-check",
+        "selected_requirement_digest": "360aec649e835aa6516e3f6a3f2ec6ff29d8ead80d023774970a64af2197192b",
+        "requirement_hashes": [
+          {
+            "digest": "360aec649e835aa6516e3f6a3f2ec6ff29d8ead80d023774970a64af2197192b",
+            "scheme": "jcs-rfc8785",
+            "advisory_index": 0,
+            "index": 0,
+            "is_duplicate_offer": false,
+            "network": "eip155:8453",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "payTo": "0x811B8434b8365b48373a4620C1b9C8436Ea9833b",
+            "amount": "5000"
+          }
+        ],
+        "payout_proof": {
+          "checked_field": "payTo",
+          "status": "verified",
+          "level": "dns",
+          "source": "dns+well_known",
+          "matched_address": "0x811B8434b8365b48373a4620C1b9C8436Ea9833b",
+          "matched_host": "x402.baseguard402.xyz",
+          "dns_match_scope": "exact",
+          "dns_label_distance": 0,
+          "recommended_action": "allow"
+        },
+        "beneficiary_check": {
+          "declared": false,
+          "beneficiary": null,
+          "beneficiary_source": null,
+          "claim_location": null,
+          "bound_in_requirement_hash": false,
+          "status": "not_declared",
+          "recommended_action": "allow"
+        },
+        "pay_to_custody": {
+          "address": "0x811b8434b8365b48373a4620c1b9c8436ea9833b",
+          "network": "eip155:8453",
+          "kind": "eip7702_delegated",
+          "bytecode_bytes": 23,
+          "code_sha256": "e2b8058ebac7d6b7f1496596a6508894891adab1c1ef9712a4a5d50ff32e5267",
+          "delegate_or_implementation": "0x7702cb554e6bfb442cb743a7df23154544a7176c",
+          "is_mutable_custody": true,
+          "block_number": 75466273
+        },
+        "execution_mode": "trial_cached_sample"
+      },
+      "decision_receipt": {
+        "payload": {
+          "version": "x402-decision-v1",
+          "issued_at": "2026-12-26T11:13:50+00:00",
+          "execution_mode": "trial_cached_sample",
+          "url": "https://x402.baseguard402.xyz/api/v1/kyb-check",
+          "decision": "allowed",
+          "effective_policy_action": "allow",
+          "reason_codes": [
+            "CANONICAL_HTTP_402",
+            "PAYTO_VERIFIED_DNS",
+            "PAYTO_CUSTODY_TARGET_MATCH",
+            "IMMUTABLE_PAYTO_CUSTODY_OK"
+          ],
+          "requirement_digest": "360aec649e835aa6516e3f6a3f2ec6ff29d8ead80d023774970a64af2197192b",
+          "policy_digest": "d6a0438c6eff1c5932d83b3857b71f01adf09fce07892c09af2755580a322b29",
+          "policy_id": "custody-demo-v1",
+          "mandate_id": null,
+          "intent_hash": null,
+          "checked_pay_to": "0x811B8434b8365b48373a4620C1b9C8436Ea9833b",
+          "pay_to_custody": {
+            "address": "0x811b8434b8365b48373a4620c1b9c8436ea9833b",
+            "network": "eip155:8453",
+            "kind": "eip7702_delegated",
+            "code_sha256": "e2b8058ebac7d6b7f1496596a6508894891adab1c1ef9712a4a5d50ff32e5267",
+            "delegate_or_implementation": "0x7702cb554e6bfb442cb743a7df23154544a7176c",
+            "is_mutable_custody": true,
+            "block_number": 75466273
+          },
+          "amount_usdc": "0.005",
+          "network": "eip155:8453"
+        },
+        "canonical_scheme": "jcs-rfc8785",
+        "payload_digest": "feb1fdafd7d70c29c304f4de17f7a509f2e7f7f0a443983767ae9b5ee9ca7dfb",
+        "signature_scheme": "ed25519-rfc8032",
+        "signer_public_key": "b26ba3d2a5c14b6f5cf2ab25e3fe6212f32eb25e0bda946a48182accda7a8374",
+        "public_key_spki_der_base64": "MCowBQYDK2VwAyEAsmuj0qXBS29c8qsl4/5iEvMusl4L2pRqSBgqzNp6g3Q=",
+        "key_discovery_url": "https://x402.baseguard402.xyz/.well-known/x402-decision-key.json",
+        "signature": "30687410e0cdc4462c60377016b4186fcb00b5566e2424890306b8dad06181675e8c0cf318798749906504f4d077f69124b03e41332ca9ba1a605aaff36c0006"
+      }
+    },
+    {
+      "id": "cap_exceeded_refused",
+      "input_policy": {
+        "policy_id": "cap-demo-v1",
+        "allowed_payees": [
+          "0x811B8434b8365b48373a4620C1b9C8436Ea9833b"
+        ],
+        "max_amount_usdc": 0.002,
+        "require_verified_payto": true
+      },
+      "expected_decision": "refused",
+      "expected_reason_codes": [
+        "AMOUNT_EXCEEDS_PER_TX_CAP"
+      ],
+      "expected_policy_digest": "eb4db07f1852b0dcc5c76b87d1debe79da46008fed3b99c18d2e68edeb984e55",
+      "probe_snapshot": {
+        "http_status": 402,
+        "url": "https://x402.baseguard402.xyz/api/v1/kyb-check",
+        "selected_requirement_digest": "360aec649e835aa6516e3f6a3f2ec6ff29d8ead80d023774970a64af2197192b",
+        "requirement_hashes": [
+          {
+            "digest": "360aec649e835aa6516e3f6a3f2ec6ff29d8ead80d023774970a64af2197192b",
+            "scheme": "jcs-rfc8785",
+            "advisory_index": 0,
+            "index": 0,
+            "is_duplicate_offer": false,
+            "network": "eip155:8453",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "payTo": "0x811B8434b8365b48373a4620C1b9C8436Ea9833b",
+            "amount": "5000"
+          }
+        ],
+        "payout_proof": {
+          "checked_field": "payTo",
+          "status": "verified",
+          "level": "dns",
+          "source": "dns+well_known",
+          "matched_address": "0x811B8434b8365b48373a4620C1b9C8436Ea9833b",
+          "matched_host": "x402.baseguard402.xyz",
+          "dns_match_scope": "exact",
+          "dns_label_distance": 0,
+          "recommended_action": "allow"
+        },
+        "beneficiary_check": {
+          "declared": false,
+          "beneficiary": null,
+          "beneficiary_source": null,
+          "claim_location": null,
+          "bound_in_requirement_hash": false,
+          "status": "not_declared",
+          "recommended_action": "allow"
+        },
+        "pay_to_custody": {
+          "address": "0x811b8434b8365b48373a4620c1b9c8436ea9833b",
+          "network": "eip155:8453",
+          "kind": "eip7702_delegated",
+          "bytecode_bytes": 23,
+          "code_sha256": "e2b8058ebac7d6b7f1496596a6508894891adab1c1ef9712a4a5d50ff32e5267",
+          "delegate_or_implementation": "0x7702cb554e6bfb442cb743a7df23154544a7176c",
+          "is_mutable_custody": true,
+          "block_number": 75466273
+        },
+        "execution_mode": "trial_cached_sample"
+      },
+      "decision_receipt": {
+        "payload": {
+          "version": "x402-decision-v1",
+          "issued_at": "2026-12-26T11:13:50+00:00",
+          "execution_mode": "trial_cached_sample",
+          "url": "https://x402.baseguard402.xyz/api/v1/kyb-check",
+          "decision": "refused",
+          "effective_policy_action": "block",
+          "reason_codes": [
+            "AMOUNT_EXCEEDS_PER_TX_CAP"
+          ],
+          "requirement_digest": "360aec649e835aa6516e3f6a3f2ec6ff29d8ead80d023774970a64af2197192b",
+          "policy_digest": "eb4db07f1852b0dcc5c76b87d1debe79da46008fed3b99c18d2e68edeb984e55",
+          "policy_id": "cap-demo-v1",
+          "mandate_id": null,
+          "intent_hash": null,
+          "checked_pay_to": "0x811B8434b8365b48373a4620C1b9C8436Ea9833b",
+          "pay_to_custody": {
+            "address": "0x811b8434b8365b48373a4620c1b9c8436ea9833b",
+            "network": "eip155:8453",
+            "kind": "eip7702_delegated",
+            "code_sha256": "e2b8058ebac7d6b7f1496596a6508894891adab1c1ef9712a4a5d50ff32e5267",
+            "delegate_or_implementation": "0x7702cb554e6bfb442cb743a7df23154544a7176c",
+            "is_mutable_custody": true,
+            "block_number": 75466273
+          },
+          "amount_usdc": "0.005",
+          "network": "eip155:8453"
+        },
+        "canonical_scheme": "jcs-rfc8785",
+        "payload_digest": "515edf8aa8e8219a92f7e263f7ab4ffd8eb1d3159ee89c067347ae8720ffeb5e",
+        "signature_scheme": "ed25519-rfc8032",
+        "signer_public_key": "b26ba3d2a5c14b6f5cf2ab25e3fe6212f32eb25e0bda946a48182accda7a8374",
+        "public_key_spki_der_base64": "MCowBQYDK2VwAyEAsmuj0qXBS29c8qsl4/5iEvMusl4L2pRqSBgqzNp6g3Q=",
+        "key_discovery_url": "https://x402.baseguard402.xyz/.well-known/x402-decision-key.json",
+        "signature": "228af1deefb0d1277ff2dda2e9f9b82e7cba68615be7010b45704f452fc934589cefd4b517e67dabb1b526f0974f51549e1f7fd405d0226e3be5afb81f34e806"
+      }
+    }
+  ]
+}

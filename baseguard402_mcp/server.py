@@ -29,7 +29,7 @@ from typing import Any
 
 DEFAULT_BASE_URL = os.getenv("BASEGUARD402_BASE_URL", "https://x402.baseguard402.xyz").rstrip("/")
 PROTOCOL_VERSION = "2024-11-05"
-SERVER_INFO = {"name": "baseguard402-mcp", "version": "1.6.1"}
+SERVER_INFO = {"name": "baseguard402-mcp", "version": "1.6.2"}
 
 PAYMENT_PROP = {
     "payment_signature": {

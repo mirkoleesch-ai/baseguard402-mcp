@@ -8,6 +8,11 @@ import {
   ScoreBaseWalletSchema,
   VerifyX402PayeeSchema,
 } from "./schemas";
+import {
+  DEFAULT_SIGNER_PUBLIC_KEY_HEX,
+  verifyDecisionReceiptOffline,
+  type DecisionReceipt,
+} from "./receiptVerifier";
 
 export interface BaseGuard402ActionProviderConfig {
   /** BaseGuard402 gateway origin (default: https://x402.baseguard402.xyz) */
@@ -28,6 +33,14 @@ export interface BaseGuard402ActionProviderConfig {
    * evaluated deterministically and bound into every signed Ed25519 `decision_receipt`.
    */
   defaultPolicy?: z.infer<typeof PaymentPolicySchema>;
+  /**
+   * Locally verify every returned `decision_receipt` offline (RFC 8785 JCS `payload_digest`,
+   * `policy_digest` binding against the supplied input policy, and RFC 8032 Ed25519 signature)
+   * inside the provider before returning to the AgentKit model (default: true).
+   */
+  verifyReceiptsOffline?: boolean;
+  /** Expected Ed25519 receipt signer public key hex (default: BaseGuard402 production key). */
+  expectedSignerPublicKeyHex?: string;
 }
 
 const DEFAULT_BASE_URL = "https://x402.baseguard402.xyz";
@@ -41,6 +54,8 @@ export class BaseGuard402ActionProvider extends ActionProvider<WalletProvider> {
   private readonly fetchImpl: typeof fetch;
   private readonly timeoutMs: number;
   private readonly defaultPolicy?: z.infer<typeof PaymentPolicySchema>;
+  private readonly verifyOffline: boolean;
+  private readonly expectedSignerKeyHex: string;
 
   constructor(config: BaseGuard402ActionProviderConfig = {}) {
     super("baseguard402", []);
@@ -48,9 +63,37 @@ export class BaseGuard402ActionProvider extends ActionProvider<WalletProvider> {
     this.fetchImpl = config.fetchFn || globalThis.fetch.bind(globalThis);
     this.timeoutMs = config.timeoutMs ?? 15_000;
     this.defaultPolicy = config.defaultPolicy;
+    this.verifyOffline = config.verifyReceiptsOffline ?? true;
+    this.expectedSignerKeyHex = config.expectedSignerPublicKeyHex || DEFAULT_SIGNER_PUBLIC_KEY_HEX;
   }
 
-  private async postJson(path: string, payload: Record<string, unknown>): Promise<string> {
+  private attachLocalReceiptVerification(
+    parsed: unknown,
+    effectivePolicy?: Record<string, unknown>
+  ): unknown {
+    if (!this.verifyOffline || !parsed || typeof parsed !== "object") return parsed;
+    const root = parsed as Record<string, unknown>;
+    const target =
+      root.live_result && typeof root.live_result === "object"
+        ? (root.live_result as Record<string, unknown>)
+        : root;
+    if (!target.decision_receipt || typeof target.decision_receipt !== "object") return parsed;
+    target.local_receipt_verification = verifyDecisionReceiptOffline(
+      target.decision_receipt as DecisionReceipt,
+      {
+        inputPolicy: effectivePolicy ?? null,
+        probeSnapshot: target,
+        expectedPublicKeyHex: this.expectedSignerKeyHex,
+      }
+    );
+    return parsed;
+  }
+
+  private async postJson(
+    path: string,
+    payload: Record<string, unknown>,
+    effectivePolicy?: Record<string, unknown>
+  ): Promise<string> {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), this.timeoutMs);
     try {
@@ -77,7 +120,8 @@ export class BaseGuard402ActionProvider extends ActionProvider<WalletProvider> {
           2
         );
       }
-      return JSON.stringify(safeParseJson(text), null, 2);
+      const parsed = this.attachLocalReceiptVerification(safeParseJson(text), effectivePolicy);
+      return JSON.stringify(parsed, null, 2);
     } finally {
       clearTimeout(timer);
     }
@@ -94,17 +138,21 @@ export class BaseGuard402ActionProvider extends ActionProvider<WalletProvider> {
     args: z.infer<typeof FreeTrialPreviewSchema>
   ): Promise<string> {
     const effectivePolicy = args.policy ?? this.defaultPolicy;
-    return this.postJson("/api/v1/trial", {
-      tool: args.tool,
-      ...(args.target ? { target: args.target } : {}),
-      ...(effectivePolicy ? { policy: effectivePolicy } : {}),
-    });
+    return this.postJson(
+      "/api/v1/trial",
+      {
+        tool: args.tool,
+        ...(args.target ? { target: args.target } : {}),
+        ...(effectivePolicy ? { policy: effectivePolicy } : {}),
+      },
+      effectivePolicy as Record<string, unknown> | undefined
+    );
   }
 
   @CreateAction({
     name: "baseguard402_verify_x402_payee",
     description:
-      "Verify an unknown x402 endpoint before paying ($0.002 USDC via x402 v2 on Base): validates HTTP 402 PAYMENT-REQUIRED headers, Base USDC payTo recipient + on-chain bytecode custody (EOA vs EIP-7702 delegation vs EIP-1967/1822/1167 proxy), _x402-payto DNS/site seller proof, evaluates deterministic payment policy rules, and returns a signed RFC 8032 Ed25519 decision_receipt pinning requirement_digest, pay_to_custody, and execution_mode.",
+      "Verify an unknown x402 endpoint before paying ($0.002 USDC via x402 v2 on Base): validates HTTP 402 PAYMENT-REQUIRED headers, Base USDC payTo recipient + on-chain bytecode custody (EOA vs EIP-7702 delegation vs EIP-1967/1822/1167 proxy), _x402-payto DNS/site seller proof, evaluates deterministic payment policy rules, and returns a locally offline-verified RFC 8032 Ed25519 decision_receipt pinning requirement_digest, pay_to_custody, and execution_mode.",
     schema: VerifyX402PayeeSchema,
   })
   async verifyX402Payee(
@@ -112,11 +160,15 @@ export class BaseGuard402ActionProvider extends ActionProvider<WalletProvider> {
     args: z.infer<typeof VerifyX402PayeeSchema>
   ): Promise<string> {
     const effectivePolicy = args.policy ?? this.defaultPolicy;
-    return this.postJson("/api/v1/x402-verify", {
-      url: args.url,
-      method: args.method,
-      ...(effectivePolicy ? { policy: effectivePolicy } : {}),
-    });
+    return this.postJson(
+      "/api/v1/x402-verify",
+      {
+        url: args.url,
+        method: args.method,
+        ...(effectivePolicy ? { policy: effectivePolicy } : {}),
+      },
+      effectivePolicy as Record<string, unknown> | undefined
+    );
   }
 
   @CreateAction({

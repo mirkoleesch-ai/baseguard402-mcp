@@ -134,6 +134,31 @@ curl -s -X POST https://x402.baseguard402.xyz/api/v1/token-audit \
 
 ---
 
+## Offline Deterministic Policy & Ed25519 Receipt Verification (`x402-decision-v1`)
+
+Every `/api/v1/x402-verify` (and `$0.00` `/api/v1/trial` `x402_verify`) response emits an offline-verifiable `decision_receipt` (`canonical_scheme: "jcs-rfc8785"`, `signature_scheme: "ed25519-rfc8032"`). Both the Python package (`baseguard402_mcp.receipt_verifier`) and the Coinbase AgentKit TypeScript provider (`integrations/coinbase-agentkit-baseguard402/src/receiptVerifier.ts`) bundle **zero-dependency offline verifiers** and fixed replay vectors (`fixtures/x402-decision-v1-vectors.json`) so third parties can independently recompute `policy -> policy_digest -> decision_receipt.payload -> Ed25519 signature` without trusting the service.
+
+- **Pinned Production Ed25519 Public Key (`/.well-known/x402-decision-key.json`):**
+  - Raw 32-byte hex: `b26ba3d2a5c14b6f5cf2ab25e3fe6212f32eb25e0bda946a48182accda7a8374`
+  - SPKI DER Base64: `MCowBQYDK2VwAyEAsmuj0qXBS29c8qsl4/5iEvMusl4L2pRqSBgqzNp6g3Q=`
+- **Canonical Serialization & Hashing Domain:**
+  - `policy_digest = sha256(JCS(NormalizedPaymentPolicy))` (RFC 8785 UTF-16 code-unit key sort, no whitespace, canonical 18-field normalized policy schema).
+  - `payload_digest = sha256(JCS(decision_receipt.payload))` over `version` (`"x402-decision-v1"`), `issued_at`, `execution_mode` (`"paid_live" | "trial_live" | "trial_cached_sample" | "offline_eval"`), `url`, `decision` (`"allowed" | "refused" | "escalate"`), `effective_policy_action`, `reason_codes`, `requirement_digest`, `policy_digest`, `policy_id`, `mandate_id`, `intent_hash`, `checked_pay_to`, `pay_to_custody`, `amount_usdc`, and `network`.
+  - `signature = Ed25519_Sign(seed, utf8_bytes(JCS(decision_receipt.payload)))` (pure RFC 8032 Ed25519 over the exact UTF-8 JCS bytes).
+
+### One-Command Offline Replay & Negative-Vector Verification
+
+```bash
+# Python >= 3.10 (zero third-party dependencies)
+python3 -m baseguard402_mcp.receipt_verifier
+python3 -m unittest discover -s tests -v
+
+# Node.js >= 22.6 (zero npm install required, uses built-in node:crypto)
+node --experimental-strip-types --test integrations/coinbase-agentkit-baseguard402/test/receiptVerifier.test.mjs
+```
+
+---
+
 ## Running Tests
 
 ```bash
